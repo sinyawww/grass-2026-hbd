@@ -130,8 +130,8 @@ img{max-width:100%}
 /* facebook */
 .fb-intro{position:relative;height:150px;display:grid;place-items:center}
 .fb-intro .ava{position:absolute;top:30px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
-.fb-intro .a1{background:#ddd url(img/ava-cao.jpg) center/cover;animation:inL 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.4s ease-in-out infinite}
-.fb-intro .a2{background:#ddd url(img/ava-xin.jpg) center/cover;animation:inR 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.6s ease-in-out infinite}
+.fb-intro .a1{background:#ddd url(img/ava-cao.webp) center/cover;animation:inL 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.4s ease-in-out infinite}
+.fb-intro .a2{background:#ddd url(img/ava-xin.webp) center/cover;animation:inR 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.6s ease-in-out infinite}
 @keyframes inL{from{left:-30%;transform:rotate(-30deg)}to{left:calc(50% - 92px)}}
 @keyframes inR{from{right:-30%;transform:rotate(30deg)}to{right:calc(50% - 92px)}}
 .fb-intro .a1{left:calc(50% - 92px)}.fb-intro .a2{right:calc(50% - 92px)}
@@ -146,7 +146,7 @@ img{max-width:100%}
 .fb-post{background:var(--fb-card);border-radius:10px;padding:12px 12px 8px;box-shadow:0 1px 2px rgba(0,0,0,.12);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
 .fb-top{display:flex;gap:8px;align-items:center}
 .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
-.av.cao{background:#ddd url(img/ava-cao.jpg) center/cover;color:transparent}.av.xin{background:#ddd url(img/ava-xin.jpg) center/cover;color:transparent}.av.other{background:#9aa3ad}
+.av.cao{background:#ddd url(img/ava-cao.webp) center/cover;color:transparent}.av.xin{background:#ddd url(img/ava-xin.webp) center/cover;color:transparent}.av.other{background:#9aa3ad}
 .av.sm{width:30px;height:30px;font-size:12px}
 .fb-name{font-weight:700;font-size:14px}
 .fb-name .arr{display:inline-block;margin:0 4px;border-left:6px solid var(--fb-meta);border-top:4px solid transparent;border-bottom:4px solid transparent;vertical-align:middle}
@@ -302,10 +302,10 @@ const txt=s=>{s=esc(s);return s.startsWith('✎')?`<span class="ph">${s}</span>`
 const stage=$('#stage');
 const head=(year,eyebrow,title)=>`<div class="head"><p class="eyebrow">${year?`<span class="yr">${esc(year)}</span>`:''}${esc(eyebrow)}</p><h2 class="sticker zh">${esc(title)}</h2></div>`;
 const tapes=['','pink','blue','lime'];
-const st=(n,css,r=0,d=0,f=1)=>`<img class="stk" src="img/st-${n}.png" alt="" style="${css};--r:${r}deg;--f:${f};animation-delay:${d}s">`;
+const st=(n,css,r=0,d=0,f=1)=>`<img class="stk" src="img/st-${n}.webp" alt="" style="${css};--r:${r}deg;--f:${f};animation-delay:${d}s">`;
 const mc=['','pk','bl','lm'];
 const memo=(t,i=0,side='')=>t?`<span class="memo ${mc[i%4]} ${side}">${esc(t)}</span>`:'';
-const pol=(p,i=0,arr=[])=>`<figure class="polaroid"><span class="tape ${tapes[i%4]}"></span><img src="img/${p.src}.jpg" alt="${esc(p.cap||'照片')}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>${memo(p.cap,i,arr.length===2&&i===0?'l':'')}</figure>`;
+const pol=(p,i=0,arr=[])=>`<figure class="polaroid"><span class="tape ${tapes[i%4]}"></span><img src="img/${p.src}.webp" alt="${esc(p.cap||'照片')}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>${memo(p.cap,i,arr.length===2&&i===0?'l':'')}</figure>`;
 const photos=(arr,layout)=>`<div class="photos ${layout||''} ${arr.length===2&&layout!=='stack'?'two':''}">${arr.map((p,i)=>pol(p,i,arr)).join('')}</div>`;
 const opts=o=>`<div class="opts">${o.map((x,i)=>`<button class="slip" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${esc(x.t)}</button>`).join('')}</div>`;
 const nav=(label,first)=>`<div class="nav">${first?'':'<button class="back" aria-label="回上一步">←</button>'}<button class="btn" data-next ${label===null?'':''}>${esc(label)} →</button></div>`;
@@ -318,8 +318,8 @@ function add(name,html,onEnter){const el=document.createElement('section');el.cl
 add('封面',`
  <div class="cover-collage">
   <div class="torn"></div>
-  <figure class="polaroid p1"><span class="tape"></span><img src="img/cover-disney.jpg" alt="迪士尼比愛心合照"></figure>
-  <figure class="polaroid p2"><span class="tape"></span><img src="img/cover-thai.jpg" alt="泰國捧椰子合照"></figure>
+  <figure class="polaroid p1"><span class="tape"></span><img src="img/cover-disney.webp" fetchpriority="high" alt="迪士尼比愛心合照"></figure>
+  <figure class="polaroid p2"><span class="tape"></span><img src="img/cover-thai.webp" fetchpriority="high" alt="泰國捧椰子合照"></figure>
   <div class="note">${esc(C.cover.memo).replace(/\n/g,'<br>')}</div>
   ${st('smile','right:38%;top:44%;width:54px',-8,.2)}${st('cat2','left:2%;bottom:-10px;width:auto;height:76px',-6,0)}${st('cat1','right:4%;bottom:-14px;width:auto;height:76px',6,.6)}
  </div>
@@ -350,7 +350,7 @@ C.scenes.forEach(sc=>{
 // finale
 const F=C.finale;
 add('生日卡片',`
- <div class="final-photo"><figure class="polaroid"><span class="tape"></span><span class="tape pink" style="left:85%;top:20px;transform:rotate(40deg)"></span><img src="img/${F.photo}.jpg" alt="${esc(F.photo_cap)}">${memo(F.photo_cap,3)}</figure>
+ <div class="final-photo"><figure class="polaroid"><span class="tape"></span><span class="tape pink" style="left:85%;top:20px;transform:rotate(40deg)"></span><img src="img/${F.photo}.webp" alt="${esc(F.photo_cap)}">${memo(F.photo_cap,3)}</figure>
   ${st('star2','left:-2px;top:46%;width:40px',0,.3)}${st('hbd','left:-10px;bottom:2%;width:150px',-6,0)}</div>
  <div class="head center" style="gap:12px;position:relative">${st('cake','right:-14px;top:-26px;width:72px',8,.5)}<h2 class="sticker" style="font-size:54px">${esc(F.title).replace(' ','<br>')}</h2><span class="hl" style="font-size:22px;align-self:center">${esc(F.tag)}</span></div>
  <div class="notes" style="position:relative">${st('star2','left:-8px;top:-14px;width:38px',-10,.2)}${F.letter.map((l,i)=>`<p class="memo ${mc[i%4]}">${esc(l)}</p>`).join('')}<p class="sign" style="position:relative;align-self:stretch;text-align:right;margin-top:12px">${st('smile','left:6px;top:-6px;width:56px',8,.7)}${esc(F.sign)}</p></div>
@@ -387,7 +387,7 @@ function wireQuiz(el,sc,onOk){
   });
 }
 function journal(sc){
-  const L=sc.journal.map((j,i)=>`<button class="jrow" data-j="${i}" style="animation-delay:${i*.1}s"><figure class="polaroid"><span class="tape ${tapes[i%4]}"></span><img src="img/${j.src}.jpg" alt="${esc(j.cap)}" loading="lazy"></figure>${memo(j.cap,i+1)}${i===1?st('scare','right:-40%;top:8%;width:84px',6,.3):''}</button>`).join('');
+  const L=sc.journal.map((j,i)=>`<button class="jrow" data-j="${i}" style="animation-delay:${i*.1}s"><figure class="polaroid"><span class="tape ${tapes[i%4]}"></span><img src="img/${j.src}.webp" alt="${esc(j.cap)}" loading="lazy"></figure>${memo(j.cap,i+1)}${i===1?st('scare','right:-40%;top:8%;width:84px',6,.3):''}</button>`).join('');
   const R=[...sc.ransom].map(c=>c===' '?'<i></i>':`<b>${esc(c)}</b>`).join('');
   return `<div class="journal"><div class="ransom">${R}</div>${L}
    </div>`;
@@ -408,8 +408,8 @@ function buildPose(sc){
   const el=add(sc.year+' 連續動作',`
    ${head(sc.year,sc.eyebrow,sc.title)}
    <div class="flip">
-    <div class="cutout" id="cutCao"><div class="frames"><img src="img/pose-cao01.png" alt="草的動作一"><img src="img/pose-cao02.png" alt="草的動作二"></div><span>${esc(sc.cao_name)}</span></div>
-    <div class="cutout" id="cutMe"><div class="frames"><img src="img/pose-me01.png" alt="沛的動作一"><img src="img/pose-me02.png" alt="沛的動作二"></div><span>${esc(sc.me_name)}</span></div>
+    <div class="cutout" id="cutCao"><div class="frames"><img src="img/pose-cao01.webp" alt="草的動作一"><img src="img/pose-cao02.webp" alt="草的動作二"></div><span>${esc(sc.cao_name)}</span></div>
+    <div class="cutout" id="cutMe"><div class="frames"><img src="img/pose-me01.webp" alt="沛的動作一"><img src="img/pose-me02.webp" alt="沛的動作二"></div><span>${esc(sc.me_name)}</span></div>
    </div>
    <button class="btn dark flipbtn" id="flipBtn">${esc(sc.flip_btn)}</button>
    <div class="after" hidden><div class="reveal"><p>${txt(sc.done_text)}</p></div></div>
@@ -421,7 +421,7 @@ function buildPose(sc){
 function buildKaraoke(sc){
   const el=add(sc.year+' 伍佰',`
    ${head(sc.year,sc.eyebrow,sc.title)}
-   <div class="tv"><video id="kv" src="media/karaoke.mp4" poster="img/karaoke-poster.jpg" muted playsinline loop preload="metadata"></video><span class="mute" id="muteTag"><span class="rec"></span>靜音播放中</span></div>
+   <div class="tv"><video id="kv" src="media/karaoke.mp4" poster="img/karaoke-poster.webp" muted playsinline loop preload="metadata"></video><span class="mute" id="muteTag"><span class="rec"></span>靜音播放中</span></div>
    ${opts(sc.options)}
    <div class="after" hidden>
      ${revealBlock(sc)}
@@ -486,7 +486,7 @@ stage.addEventListener('click',e=>{const s=e.target.closest('.photos.stack');if(
 /* lightbox for journal */
 const lb=$('#lightbox');
 stage.addEventListener('click',e=>{const b=e.target.closest('.jrow');if(!b)return;const sc=C.scenes.find(s=>s.journal);const j=sc.journal[+b.dataset.j];
-  $('img',lb).src='img/'+j.src+'.jpg';$('figcaption',lb).innerHTML=`<span class="when">${esc(j.when)}</span>${txt(j.cap)}`;lb.hidden=false});
+  $('img',lb).src='img/'+j.src+'.webp';$('figcaption',lb).innerHTML=`<span class="when">${esc(j.when)}</span>${txt(j.cap)}`;lb.hidden=false});
 lb.onclick=()=>lb.hidden=true;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
 
@@ -501,4 +501,7 @@ function loop(){cc.clearRect(0,0,cf.width,cf.height);bits.forEach(b=>{b.x+=b.vx;
 
 go(0);
 })();
+</script>
+<script>
+addEventListener('load',()=>{const u=[...new Set(document.documentElement.innerHTML.match(/img\/[\w-]+\.webp/g)||[])];let i=0;const nx=()=>{if(i>=u.length)return;const im=new Image();im.onload=im.onerror=nx;im.src=u[i++]};nx();nx();});
 </script>
