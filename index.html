@@ -21,7 +21,7 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;font-family:var(--body);color:var(--paper);
-  background:repeating-linear-gradient(0deg,var(--cloth-line) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--cloth-line) 0 1px,transparent 1px 4px),radial-gradient(120% 80% at 50% 0%,#1d5a40 0%,var(--cloth) 55%,var(--cloth-deep) 100%);
+  background:linear-gradient(0deg,var(--cloth-line) 1px,transparent 1px) 0 0/5px 5px,linear-gradient(90deg,var(--cloth-line) 1px,transparent 1px) 0 0/5px 5px,radial-gradient(120% 80% at 50% 0%,#1d5a40 0%,var(--cloth) 55%,var(--cloth-deep) 100%);
   background-color:var(--cloth);background-attachment:fixed;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
@@ -448,11 +448,11 @@ function postEl(p){const el=document.createElement('article');el.className='fb-p
 function cmEl(c){const el=document.createElement('div');el.className='fb-comment';el.innerHTML=`<span class="av sm ${c.a}">${ini(c.n)}</span><div class="fb-bubble"><b>${c.n}</b>${esc(c.t)}${c.more?' <span class="fb-more">…</span>':''}</div>`;return el}
 let fbT=[],fbStarted=false;
 {const el=postEl(POSTS[0]);POSTS[0].comments.forEach(c=>$('.cms',el).appendChild(cmEl(c)));$('#fbWall').appendChild(el)}
-function startFb(){if(fbStarted)return;fbStarted=true;const wall=$('#fbWall');let t=2600;
+function startFb(){if(fbStarted)return;fbStarted=true;const wall=$('#fbWall');let t=1200;
   POSTS.slice(1).forEach(p=>{let ty,el;
-    fbT.push(setTimeout(()=>{ty=document.createElement('div');ty.className='fb-typing';ty.innerHTML='<i></i><i></i><i></i>';wall.appendChild(ty);ty.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=900;
-    fbT.push(setTimeout(()=>{ty.remove();el=postEl(p);wall.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=1300;
-    p.comments.forEach(c=>{fbT.push(setTimeout(()=>{const ce=cmEl(c);$('.cms',el).appendChild(ce);ce.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=1100});t+=300});
+    fbT.push(setTimeout(()=>{ty=document.createElement('div');ty.className='fb-typing';ty.innerHTML='<i></i><i></i><i></i>';wall.appendChild(ty);ty.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=450;
+    fbT.push(setTimeout(()=>{ty.remove();el=postEl(p);wall.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=700;
+    p.comments.forEach(c=>{fbT.push(setTimeout(()=>{const ce=cmEl(c);$('.cms',el).appendChild(ce);ce.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=550});t+=150});
   fbT.push(setTimeout(fbDone,t))}
 function fbDone(){$('#fbSkip').hidden=true;$('#fbNext').hidden=false}
 $('#fbSkip').onclick=()=>{fbStarted=true;fbT.forEach(clearTimeout);const wall=$('#fbWall');$$('.fb-post,.fb-typing',wall).forEach(e=>e.remove());POSTS.forEach(p=>{const el=postEl(p);p.comments.forEach(c=>$('.cms',el).appendChild(cmEl(c)));wall.appendChild(el)});fbDone()};
