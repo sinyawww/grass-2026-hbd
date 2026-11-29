@@ -128,17 +128,18 @@ img{max-width:100%}
 
 
 /* facebook */
-.fb-intro{position:relative;height:150px;display:grid;place-items:center}
-.fb-intro .ava{position:absolute;top:30px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.fb-intro{position:relative;height:190px;display:grid;place-items:center}
+.fb-intro .ava{position:absolute;top:62px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .fb-intro .a1{background:#ddd url(img/ava-cao.webp) center/cover;animation:inL 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.4s ease-in-out infinite}
 .fb-intro .a2{background:#ddd url(img/ava-xin.webp) center/cover;animation:inR 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.6s ease-in-out infinite}
 @keyframes inL{from{left:-30%;transform:rotate(-30deg)}to{left:calc(50% - 92px)}}
 @keyframes inR{from{right:-30%;transform:rotate(30deg)}to{right:calc(50% - 92px)}}
 .fb-intro .a1{left:calc(50% - 92px)}.fb-intro .a2{right:calc(50% - 92px)}
 @keyframes bob{50%{translate:0 -6px}}
-.fb-intro .bub{position:absolute;top:0;background:#fff;color:var(--ink);font-family:var(--hand);font-weight:700;padding:6px 12px;border-radius:14px;font-size:15px;opacity:0;animation:fade .3s forwards}
-.fb-intro .b1{left:calc(50% - 128px);animation-delay:1.3s}.fb-intro .b2{right:calc(50% - 128px);animation-delay:1.9s}
-.fb-intro .heart{position:absolute;top:52px;font-size:28px;opacity:0;animation:heart .8s 2.4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes fade{to{opacity:1}}
+.fb-intro .bub{position:absolute;top:0;background:#fff;color:var(--ink);font-family:var(--hand);font-weight:700;padding:6px 12px;border-radius:14px;font-size:15px;line-height:1.3;max-width:132px;text-align:center;opacity:0;animation:fade .3s forwards}
+.fb-intro .b1{left:calc(50% - 150px);animation-delay:1.3s}.fb-intro .b2{right:calc(50% - 150px);animation-delay:1.9s}
+.fb-intro .heart{position:absolute;top:84px;font-size:28px;opacity:0;animation:heart .8s 2.4s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes heart{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 .fb-intro .since{position:absolute;bottom:0;font-family:"Courier New",monospace;font-weight:700;color:var(--sun);font-size:13px;opacity:0;animation:fade .4s 2.8s forwards}
 .fb-phone{background:var(--fb-bg);border-radius:22px;padding:12px 10px 16px;color:var(--fb-text);box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px;min-height:300px}
@@ -229,7 +230,7 @@ img{max-width:100%}
 <script type="application/json" id="copy">
 {
 "cover":{"eyebrow":"For 草草子的生日禮物","title":"Happy Birthday","tag":"草沛回憶大冒險","lede":"從大學一路到出國玩、演唱會、跟一堆妳可能早就忘記的瞬間，縱橫十數年的記憶大挑戰！","memo":"逼 Claude\n一起回憶","btn":"挑戰開始"},
-"fb":{"year":"2009–2011","eyebrow":"被我們當對話窗在用的塗鴉牆","title":"臉書塗鴉牆","bubble1":"嗨～","bubble2":"欸你好！","since":"2009.10.23 我們的第一則對話","btn":"進入回憶"},
+"fb":{"year":"2009–2011","eyebrow":"被我們當對話窗在用的塗鴉牆","title":"臉書塗鴉牆","bubble1":"廢死不可","bubble2":"有一堆想鎖起來的對話","since":"2009.10.23 我們的第一則對話","btn":"進入回憶"},
 "scenes":[
  {"id":"game","kind":"game","year":"2010–2011","eyebrow":"大學時期","title":"還記得我們瘋狂愛玩的臉書小遊戲嗎？",
   "options":[{"t":"Tetris Battle","ok":1},{"t":"Terry's Battle"},{"t":"Tetris Ballet"}],
