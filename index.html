@@ -358,7 +358,7 @@ add('生日卡片',`
  <div class="final-photo"><figure class="polaroid"><span class="tape"></span><span class="tape pink" style="left:85%;top:20px;transform:rotate(40deg)"></span><img src="img/${F.photo}.webp" alt="${esc(F.photo_cap)}">${memo(F.photo_cap,3)}</figure>
   ${st('star2','left:-2px;top:46%;width:40px',0,.3)}${st('hbd','left:-10px;bottom:2%;width:150px',-6,0)}</div>
  <div class="head center" style="gap:12px;position:relative">${st('cake','right:-14px;top:-26px;width:72px',8,.5)}<h2 class="sticker" style="font-size:54px">${esc(F.title).replace(' ','<br>')}</h2><span class="hl" style="font-size:22px;align-self:center">${esc(F.tag)}</span></div>
- <div class="notes" style="position:relative">${st('star2','left:-8px;top:-14px;width:38px',-10,.2)}${F.letter.map((l,i)=>`<p class="memo ${mc[i%4]}">${esc(l)}</p>`).join('')}<p class="sign" style="position:relative;align-self:stretch;text-align:right;margin-top:12px">${st('smile','left:6px;top:-6px;width:56px',8,.7)}${esc(F.sign)}</p></div>
+ <div class="notes" style="position:relative">${st('star2','left:-8px;top:-14px;width:38px',-10,.2)}${F.letter.map((l,i,A)=>`<p class="memo ${mc[i%4]}"${i===A.length-2?' style="position:relative;overflow:visible;z-index:20"':''}>${esc(l)}${i===A.length-2?st('smile','right:-6px;bottom:-30px;width:56px',8,.7):''}</p>`).join('')}<p class="sign" style="position:relative;align-self:stretch;text-align:right;margin-top:12px">${esc(F.sign)}</p></div>
  <div class="nav"><button class="back" aria-label="回上一步">←</button><button class="btn ghost" id="replay">${esc(F.replay)}</button></div>`,()=>{});
 
 /* ---------- builders ---------- */
