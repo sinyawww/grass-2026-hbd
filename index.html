@@ -1,0 +1,504 @@
+<title>草的回憶大冒險</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<style>
+/* Layout: one phone-width scrapbook stage on deep-green cloth; each memory is a page that swaps in place, ordered by year. */
+:root{
+  --cloth:#12392a; --cloth-deep:#0b2a1e; --cloth-line:rgba(255,255,255,.035);
+  --paper:#f4ecda; --kraft:#d8bd8f; --pink-paper:#f7c9d4; --blue-paper:#cfe6f2; --ink:#1c1a17; --ink-soft:#5b544a;
+  --lime:#c6f06a; --tang:#ff6b2c; --sun:#ffd23f; --sky:#62d4f2; --rose:#ff8fb3; --grid:#9cc3e6;
+  --outline:#ffffff;
+  --fb-card:#ffffff; --fb-bg:#f0f2f5; --fb-text:#050505; --fb-meta:#65676b; --fb-blue:#1877f2;
+  --display:"Young Serif","Noto Serif TC",Georgia,serif;
+  --zh-display:"Noto Serif TC","Songti TC",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --hand:"LXGW WenKai TC","Kaiti TC","BiauKai",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;font-family:var(--body);color:var(--paper);
+  background:repeating-linear-gradient(0deg,var(--cloth-line) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,var(--cloth-line) 0 1px,transparent 1px 4px),radial-gradient(120% 80% at 50% 0%,#1d5a40 0%,var(--cloth) 55%,var(--cloth-deep) 100%);
+  background-color:var(--cloth);background-attachment:fixed;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+img{max-width:100%}
+
+.stage{max-width:440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:60px 28px}
+.scene{display:flex;flex-direction:column;gap:24px;animation:pageIn .5s ease both}
+@keyframes pageIn{from{opacity:.2;transform:translateY(14px) rotate(-.4deg)}to{opacity:1;transform:none}}
+
+.topbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:flex-end;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.topbar>*{pointer-events:auto}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:440px;margin:0 auto;padding:0 16px 32px}
+.dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.25);transition:.3s}
+.dots i.on{width:18px;background:var(--lime)}
+.draft-btn{border:1.5px dashed rgba(255,255,255,.5);background:rgba(11,42,30,.75);backdrop-filter:blur(6px);border-radius:99px;padding:6px 12px;font-size:12px}
+.draft-menu{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 48px);right:max(16px,env(safe-area-inset-right,0px));background:var(--paper);color:var(--ink);border-radius:10px;padding:8px;width:240px;max-height:70vh;overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.draft-menu p{margin:4px 8px 8px;font-size:12px;color:var(--ink-soft)}
+.draft-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px;font-size:14px}
+.draft-menu button:hover{background:#eadfc6}
+
+.torn{background:var(--kraft);padding:18px;position:relative;
+  clip-path:polygon(0 3%,4% 0,9% 2%,15% 0,22% 2.5%,30% .5%,38% 2%,47% 0,55% 2.5%,63% .5%,71% 2%,79% 0,87% 2.5%,94% .5%,100% 2%,99% 10%,100% 20%,98.5% 32%,100% 45%,99% 58%,100% 70%,98.5% 82%,100% 93%,97% 100%,90% 98%,82% 100%,74% 98%,66% 100%,58% 97.5%,50% 100%,41% 98%,33% 100%,25% 98%,17% 100%,9% 98%,2% 100%,0 92%,1.5% 80%,0 68%,1% 55%,0 42%,1.5% 30%,0 18%)}
+.cover-collage{position:relative;height:340px;margin-top:4px}
+.cover-collage .polaroid img{aspect-ratio:4/5}
+.cover-collage .torn{position:absolute;inset:18px 6px 24px 10px;transform:rotate(-2deg)}
+.cover-collage .p1{position:absolute;width:52%;left:4%;top:4%;transform:rotate(-6deg)}
+.cover-collage .p2{position:absolute;width:48%;right:2%;top:24%;transform:rotate(5deg)}
+.cover-collage .note{position:absolute;right:6%;top:0;background:var(--lime);color:var(--ink);font-family:var(--hand);font-size:17px;padding:10px 12px;transform:rotate(4deg);box-shadow:0 6px 14px rgba(0,0,0,.25);line-height:1.3;z-index:3}
+.cover-collage .slot{position:absolute;left:2%;bottom:0;width:120px;height:120px;transform:rotate(-4deg);background:rgba(11,42,30,.6);z-index:3}
+.smile{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:26px;color:var(--ink);font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.25);z-index:3}
+/* headings */
+.head{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--hand);font-size:17px;color:var(--paper);opacity:.9;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow .yr{font-family:"Courier New",monospace;font-weight:700;font-size:13px;background:var(--sun);color:var(--ink);padding:3px 8px;border-radius:4px;letter-spacing:.06em;transform:rotate(-2deg)}
+.sticker{font-family:var(--display);color:var(--ink);line-height:1.1;margin:0;text-shadow:5.0px 0.0px 0 #fff,4.6px 1.9px 0 #fff,3.5px 3.5px 0 #fff,1.9px 4.6px 0 #fff,0.0px 5.0px 0 #fff,-1.9px 4.6px 0 #fff,-3.5px 3.5px 0 #fff,-4.6px 1.9px 0 #fff,-5.0px 0.0px 0 #fff,-4.6px -1.9px 0 #fff,-3.5px -3.5px 0 #fff,-1.9px -4.6px 0 #fff,-0.0px -5.0px 0 #fff,1.9px -4.6px 0 #fff,3.5px -3.5px 0 #fff,4.6px -1.9px 0 #fff,2.5px 0.0px 0 #fff,2.2px 1.2px 0 #fff,1.3px 2.2px 0 #fff,0.0px 2.5px 0 #fff,-1.2px 2.2px 0 #fff,-2.2px 1.2px 0 #fff,-2.5px 0.0px 0 #fff,-2.2px -1.2px 0 #fff,-1.3px -2.2px 0 #fff,-0.0px -2.5px 0 #fff,1.3px -2.2px 0 #fff,2.2px -1.3px 0 #fff;text-wrap:balance}
+.sticker.zh{font-family:var(--zh-display);font-weight:900;font-size:30px;line-height:1.3;text-shadow:3.5px 0.0px 0 #fff,3.2px 1.3px 0 #fff,2.5px 2.5px 0 #fff,1.3px 3.2px 0 #fff,0.0px 3.5px 0 #fff,-1.3px 3.2px 0 #fff,-2.5px 2.5px 0 #fff,-3.2px 1.3px 0 #fff,-3.5px 0.0px 0 #fff,-3.2px -1.3px 0 #fff,-2.5px -2.5px 0 #fff,-1.3px -3.2px 0 #fff,-0.0px -3.5px 0 #fff,1.3px -3.2px 0 #fff,2.5px -2.5px 0 #fff,3.2px -1.3px 0 #fff,1.8px 0.0px 0 #fff,1.6px 0.9px 0 #fff,0.9px 1.6px 0 #fff,0.0px 1.8px 0 #fff,-0.9px 1.6px 0 #fff,-1.6px 0.9px 0 #fff,-1.8px 0.0px 0 #fff,-1.6px -0.9px 0 #fff,-0.9px -1.6px 0 #fff,-0.0px -1.8px 0 #fff,0.9px -1.6px 0 #fff,1.6px -0.9px 0 #fff}
+.hl{display:inline-block;background:var(--lime);color:var(--ink);font-family:var(--hand);font-weight:700;padding:4px 14px 6px;border-radius:14px 18px 12px 20px;transform:rotate(-3deg)}
+.lede{font-size:15px;line-height:1.75;color:rgba(244,236,218,.9);margin:0}
+.center{text-align:center;align-items:center}
+
+/* photos */
+.polaroid{background:#fff;padding:5px;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative;margin:0}
+.polaroid img{display:block;width:100%;object-fit:cover;aspect-ratio:800/870;background:#ddd}
+/* sticky-note text (replaces captions under photos) */
+.memo{position:absolute;z-index:4;max-width:72%;background:#fffbe0;color:var(--ink);font-family:var(--hand);font-size:15px;line-height:1.45;padding:8px 12px 9px;box-shadow:0 4px 10px rgba(0,0,0,.25);transform:rotate(3deg);right:-10px;bottom:-22px;text-align:left}
+.memo.pk{background:#ffd9e4}.memo.bl{background:#d8eefa}.memo.lm{background:#e6f9b0}
+.memo.l{right:auto;left:-10px;transform:rotate(-3deg)}
+.tape{position:absolute;width:74px;height:22px;background:rgba(255,240,180,.78);top:-10px;left:50%;transform:translateX(-50%) rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:2}
+.tape.pink{background:rgba(255,160,190,.8)}.tape.blue{background:rgba(120,210,240,.8)}.tape.lime{background:rgba(200,240,110,.85)}
+.photos{display:grid;gap:30px 14px;padding:8px 0 22px}
+.photos.two{display:flex;align-items:flex-start;padding:10px 0 28px}
+.photos.two .polaroid{width:56%;flex:none}
+.photos.two .polaroid:nth-child(1){transform:rotate(-4deg);z-index:1}
+.photos.two .polaroid:nth-child(2){margin-left:-12%;margin-top:28px;transform:rotate(4deg);z-index:2}
+.photos.two.swap .polaroid:nth-child(1){z-index:3}
+.photos.two .polaroid{cursor:default}.photos.stack .polaroid{cursor:pointer}
+.photos:not(.two) .polaroid:nth-child(odd){transform:rotate(-2deg)}.photos:not(.two) .polaroid:nth-child(even){transform:rotate(2.5deg)}
+.photos{position:relative}
+.photos.solo{padding-inline:9%}
+.photos.wide .polaroid img{aspect-ratio:auto}
+
+.slot{border:2px dashed rgba(255,255,255,.55);border-radius:16px;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.8);font-size:12px;line-height:1.5;padding:8px;background:rgba(255,255,255,.04)}
+.slot b{display:block;font-family:var(--hand);font-size:15px;color:var(--sun);font-weight:700}
+.spark{position:absolute;width:54px;height:54px;border:2px dashed rgba(28,26,23,.45);border-radius:50%;display:grid;place-items:center;font-size:10px;color:var(--ink-soft);background:rgba(255,255,255,.35);animation:twinkle 1.6s ease-in-out infinite;z-index:5;text-align:center;line-height:1.2}
+@keyframes twinkle{50%{transform:scale(1.12) rotate(8deg)}}
+.stk{position:absolute;z-index:6;height:auto;pointer-events:none;--r:0deg;--f:1;transform:rotate(var(--r)) scaleX(var(--f));animation:stk 1.2s steps(1) infinite;
+  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+@keyframes stk{0%{transform:rotate(calc(var(--r) - 6deg)) scaleX(var(--f))}50%{transform:rotate(calc(var(--r) + 6deg)) scaleX(var(--f))}}
+.confetti-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center}
+.stage{position:relative;z-index:1}.dots{position:relative;z-index:1}
+
+/* nav */
+.nav{display:flex;gap:12px;align-items:center}
+.btn{flex:1;border:0;border-radius:99px;padding:15px 22px;font-weight:700;font-size:16px;background:var(--lime);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.12);box-shadow:none;color:var(--paper)}
+.back{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(11,42,30,.5);font-size:20px;display:grid;place-items:center}
+
+/* paper-slip options */
+.opts{display:flex;flex-direction:column;gap:14px;padding:4px 6px}
+.slip{position:relative;display:flex;align-items:center;gap:12px;text-align:left;border:0;color:var(--ink);background:var(--paper);padding:15px 18px 15px 16px;font-size:16px;font-weight:500;line-height:1.4;
+  clip-path:polygon(0 6%,3% 0,20% 4%,42% 0,63% 5%,85% 1%,100% 4%,99% 50%,100% 96%,80% 100%,58% 96%,35% 100%,14% 95%,0 100%,1% 50%);
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));transition:transform .15s}
+.slip:nth-child(4n+1){background:var(--paper);transform:rotate(-1.2deg)}
+.slip:nth-child(4n+2){background:var(--kraft);transform:rotate(1deg)}
+.slip:nth-child(4n+3){background:var(--pink-paper);transform:rotate(-.6deg)}
+.slip:nth-child(4n+4){background:var(--blue-paper);transform:rotate(1.4deg)}
+.slip .k{font-family:var(--display);font-size:20px;width:26px;flex:none;color:var(--tang)}
+.slip:hover{transform:rotate(0) scale(1.02)}
+.slip.right{background:var(--lime)!important;transform:rotate(-1deg) scale(1.03)}
+.slip.right::after{content:"✓";position:absolute;right:14px;font-size:26px;font-weight:900;color:var(--ink)}
+.slip.wrong{opacity:.45;text-decoration:line-through}
+.slip.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+.opts.years{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.reveal{background:var(--paper);color:var(--ink);padding:16px 18px 18px;position:relative;transform:rotate(.8deg);box-shadow:0 10px 24px rgba(0,0,0,.3);animation:pop .5s ease both}
+.reveal h3{margin:0 0 6px;font-family:var(--zh-display);font-size:20px;line-height:1.4}
+.reveal p{margin:0;font-family:var(--hand);font-size:17px;line-height:1.65;white-space:pre-line}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1}}
+.ph{background:rgba(255,107,44,.14);border-bottom:2px dashed var(--tang);padding:0 2px}
+.after{display:flex;flex-direction:column;gap:22px}
+.maplink{display:inline-flex;gap:8px;align-items:center;align-self:flex-start;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.25);font-size:14px}
+
+
+/* facebook */
+.fb-intro{position:relative;height:150px;display:grid;place-items:center}
+.fb-intro .ava{position:absolute;top:30px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.fb-intro .a1{background:#ddd url(img/ava-cao.jpg) center/cover;animation:inL 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.4s ease-in-out infinite}
+.fb-intro .a2{background:#ddd url(img/ava-xin.jpg) center/cover;animation:inR 1.2s cubic-bezier(.3,1.4,.5,1) both, bob 1.6s 1.6s ease-in-out infinite}
+@keyframes inL{from{left:-30%;transform:rotate(-30deg)}to{left:calc(50% - 92px)}}
+@keyframes inR{from{right:-30%;transform:rotate(30deg)}to{right:calc(50% - 92px)}}
+.fb-intro .a1{left:calc(50% - 92px)}.fb-intro .a2{right:calc(50% - 92px)}
+@keyframes bob{50%{translate:0 -6px}}
+.fb-intro .bub{position:absolute;top:0;background:#fff;color:var(--ink);font-family:var(--hand);font-weight:700;padding:6px 12px;border-radius:14px;font-size:15px;opacity:0;animation:fade .3s forwards}
+.fb-intro .b1{left:calc(50% - 128px);animation-delay:1.3s}.fb-intro .b2{right:calc(50% - 128px);animation-delay:1.9s}
+.fb-intro .heart{position:absolute;top:52px;font-size:28px;opacity:0;animation:heart .8s 2.4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes heart{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.fb-intro .since{position:absolute;bottom:0;font-family:"Courier New",monospace;font-weight:700;color:var(--sun);font-size:13px;opacity:0;animation:fade .4s 2.8s forwards}
+.fb-phone{background:var(--fb-bg);border-radius:22px;padding:12px 10px 16px;color:var(--fb-text);box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px;min-height:300px}
+.fb-head{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid #dadde1;font-weight:700;font-size:15px}
+.fb-post{background:var(--fb-card);border-radius:10px;padding:12px 12px 8px;box-shadow:0 1px 2px rgba(0,0,0,.12);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.fb-top{display:flex;gap:8px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.av.cao{background:#ddd url(img/ava-cao.jpg) center/cover;color:transparent}.av.xin{background:#ddd url(img/ava-xin.jpg) center/cover;color:transparent}.av.other{background:#9aa3ad}
+.av.sm{width:30px;height:30px;font-size:12px}
+.fb-name{font-weight:700;font-size:14px}
+.fb-name .arr{display:inline-block;margin:0 4px;border-left:6px solid var(--fb-meta);border-top:4px solid transparent;border-bottom:4px solid transparent;vertical-align:middle}
+.fb-meta{font-size:12px;color:var(--fb-meta)}
+.fb-text{font-size:15px;line-height:1.5;margin:10px 2px 8px;white-space:pre-line;word-break:break-word}
+.fb-more{color:var(--fb-meta);font-weight:600}
+.fb-stats{display:flex;justify-content:space-between;font-size:13px;color:var(--fb-meta);padding:4px 2px 8px;border-bottom:1px solid #e4e6eb}
+.fb-like i{width:18px;height:18px;border-radius:50%;background:var(--fb-blue);display:inline-grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+.fb-comment{display:flex;gap:6px;margin-top:8px;animation:pop .4s ease both}
+.fb-bubble{background:var(--fb-bg);border-radius:16px;padding:7px 12px;font-size:14px;line-height:1.45;white-space:pre-line}
+.fb-bubble b{display:block;font-size:13px}
+.fb-typing{display:flex;gap:4px;padding:10px 14px;background:var(--fb-card);border-radius:16px;width:max-content}
+.fb-typing i{width:7px;height:7px;border-radius:50%;background:#b0b3b8;animation:blink 1s infinite}
+.fb-typing i:nth-child(2){animation-delay:.15s}.fb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.note{font-family:var(--hand);color:var(--sun);font-size:14px;margin:0;line-height:1.5}
+
+/* pose flipbook */
+.flip{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;padding-top:10px}
+.cutout{position:relative;text-align:center}
+.cutout .frames{position:relative;aspect-ratio:9/16}
+.cutout img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
+  filter:drop-shadow(4px 0 0 var(--outline)) drop-shadow(-4px 0 0 var(--outline)) drop-shadow(0 4px 0 var(--outline)) drop-shadow(0 -4px 0 var(--outline)) drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+#cutCao{--outline:#e2f7a6}#cutMe{--outline:#ddd0ff}
+.cutout img+img{opacity:0}
+.cutout.alt img:first-child{opacity:0}.cutout.alt img+img{opacity:1}
+
+.cutout span{display:inline-block;margin-top:10px;font-family:var(--hand);font-weight:700;background:var(--sun);color:var(--ink);padding:2px 12px;border-radius:99px}
+.flipbtn{align-self:center;flex:none;width:auto;padding:14px 28px}
+
+/* japan journal */
+.journal{position:relative;display:flex;flex-direction:column;gap:6px;padding:64px 0 10px;animation:pop .6s ease both}
+.jrow{position:relative;width:66%;border:0;padding:0;background:none;cursor:zoom-in;animation:pop .5s ease both}
+.jrow:nth-child(even){align-self:flex-end}
+.jrow .polaroid{transform:rotate(-3deg)}.jrow:nth-child(even) .polaroid{transform:rotate(3deg)}
+.jrow .memo{bottom:auto;top:62%;right:-38%;max-width:56%}
+.jrow:nth-child(even) .memo{right:auto;left:-38%;transform:rotate(-3deg)}
+.ransom{position:absolute;left:5%;right:5%;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;transform:rotate(-2deg)}
+.ransom b{font-family:var(--display);font-size:clamp(16px,5.6vw,26px);padding:2px 5px;line-height:1.1;box-shadow:0 2px 3px rgba(0,0,0,.2)}
+.ransom b:nth-child(5n+1){background:var(--tang);color:#fff;transform:rotate(-6deg)}
+.ransom b:nth-child(5n+2){background:var(--ink);color:var(--sun);transform:rotate(4deg)}
+.ransom b:nth-child(5n+3){background:var(--sky);color:var(--ink);transform:rotate(-3deg)}
+.ransom b:nth-child(5n+4){background:var(--paper);color:var(--ink);transform:rotate(5deg);font-family:var(--zh-display)}
+.ransom b:nth-child(5n+5){background:var(--pink-paper);color:#c2185b;transform:rotate(-4deg)}
+.ransom i{width:10px}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,20,14,.88);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.lightbox figure{margin:0;background:#fff;padding:10px 10px 14px;max-width:420px;width:100%;transform:rotate(-1deg)}
+.lightbox img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#eee}
+.lightbox figcaption{color:var(--ink);font-family:var(--hand);font-size:17px;padding-top:10px;line-height:1.5}
+.lightbox .when{font-family:"Courier New",monospace;font-weight:700;color:var(--tang);font-size:13px;display:block}
+
+/* karaoke */
+.tv{background:#1b1b1b;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px #333;position:relative}
+.tv video{display:block;width:100%;aspect-ratio:9/16;max-height:60vh;object-fit:cover;border-radius:12px;background:#000}
+.tv .mute{position:absolute;right:20px;top:20px;background:rgba(0,0,0,.6);border-radius:99px;padding:6px 12px;font-size:12px;display:flex;gap:6px;align-items:center}
+.tv .rec{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1.2s infinite}
+.stub{background:var(--sun);color:var(--ink);border-radius:8px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.stub::before,.stub::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--cloth);transform:translateY(-50%)}
+.stub::before{left:-8px}.stub::after{right:-8px}
+.stub small{display:block;font-weight:500;font-size:12px;opacity:.75}
+
+/* game */
+.gamevid{display:block;width:100%;border-radius:10px;background:#000;box-shadow:0 14px 30px rgba(0,0,0,.4);border:5px solid #fff}
+
+/* finale */
+.final-photo{position:relative;padding:12px 6px 0}
+.final-photo .polaroid{transform:rotate(-2deg)}
+
+.final-photo .spark{background:rgba(255,255,255,.7)}
+.notes{display:flex;flex-direction:column;gap:0;padding:0 4px}
+.notes .memo{position:relative;right:auto;bottom:auto;max-width:none;font-size:17px;line-height:1.7;padding:26px 26px 30px;margin-top:-16px}
+.notes .memo:first-child{margin-top:0}
+.notes .memo:nth-child(odd){transform:rotate(-1.2deg);margin-right:8%}.notes .memo:nth-child(even){transform:rotate(1.2deg);margin-left:8%}
+.notes .sign{align-self:flex-end;font-family:var(--hand);font-size:20px;color:var(--paper);margin:0 10px 0 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.pin,.pinlabel{opacity:1}}
+</style>
+
+<!-- ============ 全站文案（對應 Google Sheet，改這裡就會改畫面）============ -->
+<script type="application/json" id="copy">
+{
+"cover":{"eyebrow":"For 草草子的生日禮物","title":"Happy Birthday","tag":"草沛回憶大冒險","lede":"從大學一路到出國玩、演唱會、跟一堆妳可能早就忘記的瞬間，縱橫十數年的記憶大挑戰！","memo":"逼 Claude\n一起回憶","btn":"挑戰開始"},
+"fb":{"year":"2009–2011","eyebrow":"被我們當對話窗在用的塗鴉牆","title":"臉書塗鴉牆","bubble1":"嗨～","bubble2":"欸你好！","since":"2009.10.23 我們的第一則對話","btn":"進入回憶"},
+"scenes":[
+ {"id":"game","kind":"game","year":"2010–2011","eyebrow":"大學時期","title":"還記得我們瘋狂愛玩的臉書小遊戲嗎？",
+  "options":[{"t":"Tetris Battle","ok":1},{"t":"Terry's Battle"},{"t":"Tetris Ballet"}],
+  "reveal_title":"就是它！","reveal_text":"那時候有事沒事就在線上對戰……","play_note":"現在網路上還玩得到喔 XD","btn":"下一站"},
+ {"id":"sand","kind":"quiz","year":"2014.02.04","eyebrow":"距今 12 年前","title":"這是在哪裡？",
+  "photos":[{"src":"sand2014","cap":"還記得這三顆頭嗎，我每看必笑右邊那顆"}],"layout":"wide",
+  "options":[{"t":"南投沙雕藝術節","ok":1},{"t":"南投艾莉莎莎節"},{"t":"南投你是風兒我是沙節"}],
+  "reveal_title":"答對！2014 南投沙雕藝術節","reveal_text":"那天是跟巧云吧，戴頭套看不見真的太好笑了","btn":"下一站"},
+ {"id":"burger","kind":"quiz","year":"2014.06.14","eyebrow":"吃貨時期","title":"這間巨無霸漢堡店叫什麼？",
+  "photos":[{"src":"easyhouse2014","cap":"漢堡比臉還大","pos":"50% 8%"}],"layout":"solo",
+  "options":[{"t":"Easy House","ok":1},{"t":"Easy Shop"},{"t":"Easy Burger"}],
+  "reveal_title":"Easy House！","reveal_text":"完全找不到這是在哪的古老照片，看手機型號就有種古早味~","btn":"下一站"},
+ {"id":"yokai","kind":"quiz","year":"2014.06.28","eyebrow":"三人行","title":"還記得我們跟秋寶去過這裡嗎？",
+  "photos":[{"src":"yokai2014","cap":"紅燈籠一整排，我個人是沒看到照片還不知道自己去過"}],"layout":"wide",
+  "options":[{"t":"溪頭妖怪村","ok":1},{"t":"清境小瑞士花園"},{"t":"台中彩虹眷村"}],
+  "reveal_title":"溪頭妖怪村！","reveal_text":"還找到很多那時的照片！我一直以為我沒去過妖怪村",
+  "after_photos":[{"src":"yokai2014-me","cap":"沛寶真的去過"},{"src":"yokai2014-pair","cap":"草寶和秋寶，怎感覺妳看起來很有氣勢？"}],"btn":"下一站"},
+ {"id":"pose","kind":"pose","year":"2016.02.12","eyebrow":"那年我們回銘傳","title":"按一下，看看我們當年在幹嘛！",
+  "cao_name":"王妙寶體操","me_name":"王沛寶體操","flip_btn":"換動作！","done_text":"已經沒有人知道我們為什麼要這樣拍照","btn":"下一站"},
+ {"id":"japan","kind":"japan","year":"2016.05","eyebrow":"距今 10 年前","title":"我們 10 年前一起去了哪裡？",
+  "photos":[{"src":"vending2016","cap":"到處都是販賣機"},{"src":"hydrangea2016","cap":"繡球花暗示季節"}],"layout":"two",
+  "options":[{"t":"日本・京阪奈","ok":1},{"t":"日本・東京行"},{"t":"泰國・曼谷"}],
+  "reveal_title":"日本關西！大阪、京都、奈良","reveal_text":"點照片可以放大看 ↓",
+  "journal":[
+   {"src":"nara2016","when":"2016.05.26","cap":"恐怖氛圍拉滿...反映了我對鹿的恐懼"},
+   {"src":"nara-deer2016","when":"2016.05.26","cap":"奈良的鹿很可怕"},
+   {"src":"shinsaibashi2016","when":"2016.05.27","cap":"也是有這種遊河美照 !!"},
+   {"src":"clerk2016","when":"2016.05.27","cap":"莫名跟店員合照 XDD 印象是這間很有名"},
+   {"src":"umeda2016","when":"2016.05.27","cap":"梅田空中庭園夜景，表情怎麼回事呢"},
+   {"src":"kyoto2016","when":"2016.05.28","cap":"京都八坂之塔，我們穿和服記得都不盡如人意還超累，留下疲憊的身影"}],
+  "ransom":"KANSAI 2016","btn":"下一站"},
+ {"id":"karaoke","kind":"karaoke","year":"2018.01.27","eyebrow":"某處卡拉 OK","title":"妳在唱伍佰的哪首歌？",
+  "options":[{"t":"〈挪威的森林〉"},{"t":"〈燒火〉","ok":1},{"t":"〈突然的自我〉"},{"t":"〈浪人情歌〉"}],
+  "reveal_title":"〈燒火〉！聲音打開 🔊","reveal_text":"有一段時間好沉迷伍佰 (尤其是妳)\n而且在這之前我們就一起去過演唱會了🤣 ↓",
+  "stub_title":"伍佰 & China Blue 演唱會","stub_sub":"2016.11.19 · 高雄巨蛋",
+  "after_photos":[{"src":"concert-me","cap":""},{"src":"concert-cao","cap":""}],"after_text":"我還記得我們住宿訂 airbnb，然後騎車路上還被開罰單哈哈哈哈","btn":"下一站"},
+ {"id":"beitou","kind":"quiz","year":"2019.02.09","eyebrow":"我們最愛的泡湯","title":"這是哪裡？",
+  "photos":[{"src":"beitou2019","cap":"提示：大學就在去、要搭配午餐、去了好幾次"}],"layout":"wide",
+  "options":[{"t":"陽明山・馬槽花藝村"},{"t":"礁溪・湯圍溝"},{"t":"北投・川湯","ok":1}],
+  "gmaps":"北投 川湯","gmaps_label":"在 Google 地圖打開",
+  "reveal_title":"北投川湯！","reveal_text":"想到我們也是蠻開放的一開始就直接進裸湯哈哈哈，愛泡湯的習性從大學就存在","btn":"下一站"},
+ {"id":"sento","kind":"quiz","year":"2019.10.09","eyebrow":"看來我們有陣子是泡湯狂熱分子","title":"還記得 2019 那趟日本，我們天天跑的澡堂嗎？",
+  "photos":[{"src":"sento2019","cap":"看看這行前做的功課"}],"layout":"wide",
+  "options":[{"t":"記得！","ok":1,"reply":"果然是泡湯狂熱分子！就是住處附近的萩の湯。"},{"t":"不記得了……","ok":1,"reply":"沒關係，我幫妳記著：住處附近的萩の湯，我們天天去。"}],
+  "reveal_title":"萩の湯","reveal_text":"","btn":"下一站"},
+ {"id":"thai","kind":"quiz","year":"2023.10.23","eyebrow":"陽光超好的那天","title":"我們在哪裡跟長頸鹿合照？",
+  "photos":[{"src":"thai2023-b","cap":"","pos":"50% 6%"},{"src":"thai2023-a","cap":"天氣好、陽光好、我們都拍得好","pos":"50% 6%"}],"layout":"two stack",
+  "options":[{"t":"泰國・聖母誕生大教堂旁的教會學校","ok":1},{"t":"泰國・大城的小學"},{"t":"越南・會安的幼兒園"}],
+  "reveal_title":"泰國・聖母誕生大教堂旁的教會學校","reveal_text":"對教堂沒甚麼印象倒是記得照片拍得挺滿意 !","btn":"拆禮物"}
+],
+"finale":{"photo":"us2026","photo_cap":"2026 的我們 (這張場景不是很理想但就是代表今年 !!!)","title":"Happy Birthday!","tag":"王妙生日快樂 !!!!!","letter":["終於做好了這個數位版賀卡 🙂😑","強行使用 token 大改特改，不知道是逼死克勞德還是逼死我。今年經費有限又想說怎樣可以特別一點 QQQQQ 果然 AI 時代還是要展現 AI ㄉ能力ㄇ !!!!! 就做了這個，過程也找了好多我們以前的回憶，有些我還真的都不記得，不愧是認識超久的我們啊 !!!","妳一直都能激勵我好好生活好好努力，我們的30代肩負的責任越來越多，有一起激勵的人真的很重要~ 不過回顧我們以前，也覺得還是要保留我們吵吵鬧鬧的一面啊 ! 在彼此面前可以永遠是少女"],"sign":"— 沛","replay":"從頭再看一次"}
+}
+</script>
+
+<div class="topbar">
+    <button class="draft-btn" id="draftBtn" aria-expanded="false">草稿目錄</button>
+</div>
+<div class="draft-menu" id="draftMenu" hidden><p>預覽用：直接跳到任一段落</p><div id="draftList"></div></div>
+<div class="lightbox" id="lightbox" hidden><figure><img alt=""><figcaption></figcaption></figure></div>
+<canvas id="confetti"></canvas>
+<main class="stage" id="stage"></main>
+<div class="dots" id="dots" aria-hidden="true"></div>
+
+<script>
+(()=>{
+const C=JSON.parse(document.getElementById('copy').textContent);
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const txt=s=>{s=esc(s);return s.startsWith('✎')?`<span class="ph">${s}</span>`:s};
+const stage=$('#stage');
+const head=(year,eyebrow,title)=>`<div class="head"><p class="eyebrow">${year?`<span class="yr">${esc(year)}</span>`:''}${esc(eyebrow)}</p><h2 class="sticker zh">${esc(title)}</h2></div>`;
+const tapes=['','pink','blue','lime'];
+const st=(n,css,r=0,d=0,f=1)=>`<img class="stk" src="img/st-${n}.png" alt="" style="${css};--r:${r}deg;--f:${f};animation-delay:${d}s">`;
+const mc=['','pk','bl','lm'];
+const memo=(t,i=0,side='')=>t?`<span class="memo ${mc[i%4]} ${side}">${esc(t)}</span>`:'';
+const pol=(p,i=0,arr=[])=>`<figure class="polaroid"><span class="tape ${tapes[i%4]}"></span><img src="img/${p.src}.jpg" alt="${esc(p.cap||'照片')}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}>${memo(p.cap,i,arr.length===2&&i===0?'l':'')}</figure>`;
+const photos=(arr,layout)=>`<div class="photos ${layout||''} ${arr.length===2&&layout!=='stack'?'two':''}">${arr.map((p,i)=>pol(p,i,arr)).join('')}</div>`;
+const opts=o=>`<div class="opts">${o.map((x,i)=>`<button class="slip" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${esc(x.t)}</button>`).join('')}</div>`;
+const nav=(label,first)=>`<div class="nav">${first?'':'<button class="back" aria-label="回上一步">←</button>'}<button class="btn" data-next ${label===null?'':''}>${esc(label)} →</button></div>`;
+
+/* ---------- build scenes ---------- */
+const S=[]; // {el,name,onEnter}
+function add(name,html,onEnter){const el=document.createElement('section');el.className='scene';el.hidden=true;el.innerHTML=html;stage.appendChild(el);S.push({el,name,onEnter});return el}
+
+// cover
+add('封面',`
+ <div class="cover-collage">
+  <div class="torn"></div>
+  <figure class="polaroid p1"><span class="tape"></span><img src="img/cover-disney.jpg" alt="迪士尼比愛心合照"></figure>
+  <figure class="polaroid p2"><span class="tape"></span><img src="img/cover-thai.jpg" alt="泰國捧椰子合照"></figure>
+  <div class="note">${esc(C.cover.memo).replace(/\n/g,'<br>')}</div>
+  ${st('smile','right:38%;top:44%;width:54px',-8,.2)}${st('cat2','left:2%;bottom:-10px;width:auto;height:76px',-6,0)}${st('cat1','right:4%;bottom:-14px;width:auto;height:76px',6,.6)}
+ </div>
+ <div class="head center" style="gap:12px"><p class="eyebrow" style="justify-content:center">${esc(C.cover.eyebrow)}</p><h1 class="sticker" style="font-size:52px">${esc(C.cover.title).replace(' ','<br>')}</h1><span class="hl" style="font-size:22px;align-self:center">${esc(C.cover.tag)}</span></div>
+ <p class="lede" style="text-align:center">${esc(C.cover.lede)}</p>
+ ${nav(C.cover.btn,true)}`);
+
+// facebook
+const fbEl=add('臉書塗鴉牆',`
+ ${head(C.fb.year,C.fb.eyebrow,C.fb.title)}
+ <div class="fb-intro" id="fbIntro">
+   <span class="bub b1">${esc(C.fb.bubble1)}</span><span class="bub b2">${esc(C.fb.bubble2)}</span>
+   <span class="ava a1" role="img" aria-label="草"></span><span class="heart">💛</span><span class="ava a2" role="img" aria-label="沛"></span>
+   <span class="since">${esc(C.fb.since)}</span>
+ </div>
+ <div class="fb-phone" id="fbWall"><div class="fb-head">妳和王妙菁</div></div>
+ <div class="nav"><button class="back" aria-label="回上一步">←</button><button class="btn ghost" id="fbSkip">全部顯示</button><button class="btn" data-next hidden id="fbNext">${esc(C.fb.btn)} →</button></div>`,startFb);
+
+// scenes
+C.scenes.forEach(sc=>{
+  if(sc.kind==='quiz') buildQuiz(sc);
+  if(sc.kind==='game') buildGame(sc);
+  if(sc.kind==='pose') buildPose(sc);
+  if(sc.kind==='japan') buildQuiz(sc);
+  if(sc.kind==='karaoke') buildKaraoke(sc);
+});
+
+// finale
+const F=C.finale;
+add('生日卡片',`
+ <div class="final-photo"><figure class="polaroid"><span class="tape"></span><span class="tape pink" style="left:85%;top:20px;transform:rotate(40deg)"></span><img src="img/${F.photo}.jpg" alt="${esc(F.photo_cap)}">${memo(F.photo_cap,3)}</figure>
+  ${st('star2','left:-2px;top:46%;width:40px',0,.3)}${st('hbd','left:-10px;bottom:2%;width:150px',-6,0)}</div>
+ <div class="head center" style="gap:12px;position:relative">${st('cake','right:-14px;top:-26px;width:72px',8,.5)}<h2 class="sticker" style="font-size:54px">${esc(F.title).replace(' ','<br>')}</h2><span class="hl" style="font-size:22px;align-self:center">${esc(F.tag)}</span></div>
+ <div class="notes" style="position:relative">${st('star2','left:-8px;top:-14px;width:38px',-10,.2)}${F.letter.map((l,i)=>`<p class="memo ${mc[i%4]}">${esc(l)}</p>`).join('')}<p class="sign" style="position:relative;align-self:stretch;text-align:right;margin-top:12px">${st('smile','left:6px;top:-6px;width:56px',8,.7)}${esc(F.sign)}</p></div>
+ <div class="nav"><button class="back" aria-label="回上一步">←</button><button class="btn ghost" id="replay">${esc(F.replay)}</button></div>`,()=>{});
+
+/* ---------- builders ---------- */
+function revealBlock(sc){return `<div class="reveal"><h3>${esc(sc.reveal_title)}</h3>${sc.reveal_text?`<p>${txt(sc.reveal_text)}</p>`:''}</div>`}
+function buildQuiz(sc){
+  const el=add(sc.year+' '+sc.title.slice(0,10),`
+   ${head(sc.year,sc.eyebrow,sc.title)}
+   ${photos(sc.photos,sc.layout)}
+   ${opts(sc.options)}
+   <div class="after" hidden>
+     ${revealBlock(sc)}
+     ${sc.gmaps?`<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sc.gmaps)}" target="_blank" rel="noopener">📍 ${esc(sc.gmaps_label)}</a>`:''}
+     ${sc.after_photos?photos(sc.after_photos,sc.after_photos.length===1?'solo':''):''}
+     ${sc.journal?journal(sc):''}
+   </div>
+   ${nav(sc.btn)}`);
+  wireQuiz(el,sc,()=>{});
+}
+function wireQuiz(el,sc,onOk){
+  const next=$('[data-next]',el);next.hidden=true;
+  $('.opts',el).addEventListener('click',e=>{
+    const b=e.target.closest('.slip');if(!b||el.dataset.done)return;
+    const o=sc.options[+b.dataset.i];
+    if(o.ok){el.dataset.done=1;b.classList.add('right');$$('.slip',el).forEach(x=>{if(x!==b)x.classList.add('wrong')});
+      const after=$('.after',el);
+      if(o.reply){const p=$('.reveal p',el)||$('.reveal',el).appendChild(document.createElement('p'));p.textContent=o.reply}
+      if(after)after.hidden=false;
+      next.hidden=false;onOk();
+      setTimeout(()=>(after||next).scrollIntoView({behavior:'smooth',block:'start'}),300);
+    }else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake','wrong')}
+  });
+}
+function journal(sc){
+  const L=sc.journal.map((j,i)=>`<button class="jrow" data-j="${i}" style="animation-delay:${i*.1}s"><figure class="polaroid"><span class="tape ${tapes[i%4]}"></span><img src="img/${j.src}.jpg" alt="${esc(j.cap)}" loading="lazy"></figure>${memo(j.cap,i+1)}${i===1?st('scare','right:-40%;top:8%;width:84px',6,.3):''}</button>`).join('');
+  const R=[...sc.ransom].map(c=>c===' '?'<i></i>':`<b>${esc(c)}</b>`).join('');
+  return `<div class="journal"><div class="ransom">${R}</div>${L}
+   </div>`;
+}
+function buildGame(sc){
+  const el=add(sc.year+' 臉書小遊戲',`
+   ${head(sc.year,sc.eyebrow,sc.title)}
+   ${opts(sc.options)}
+   <div class="after" hidden>
+    ${revealBlock(sc)}
+    <p class="note">${esc(sc.play_note)}</p>
+    <video class="gamevid" src="media/tetris.mp4" controls muted playsinline loop preload="metadata"></video>
+   </div>
+   ${nav(sc.btn)}`);
+  wireQuiz(el,sc,()=>{const v=$('.gamevid',el);v.play().catch(()=>{})});
+}
+function buildPose(sc){
+  const el=add(sc.year+' 連續動作',`
+   ${head(sc.year,sc.eyebrow,sc.title)}
+   <div class="flip">
+    <div class="cutout" id="cutCao"><div class="frames"><img src="img/pose-cao01.png" alt="草的動作一"><img src="img/pose-cao02.png" alt="草的動作二"></div><span>${esc(sc.cao_name)}</span></div>
+    <div class="cutout" id="cutMe"><div class="frames"><img src="img/pose-me01.png" alt="沛的動作一"><img src="img/pose-me02.png" alt="沛的動作二"></div><span>${esc(sc.me_name)}</span></div>
+   </div>
+   <button class="btn dark flipbtn" id="flipBtn">${esc(sc.flip_btn)}</button>
+   <div class="after" hidden><div class="reveal"><p>${txt(sc.done_text)}</p></div></div>
+   ${nav(sc.btn)}`);
+  const next=$('[data-next]',el);next.hidden=true;let n=0,auto=null;
+  $('#flipBtn',el).onclick=()=>{n++;$('#cutCao').classList.toggle('alt');setTimeout(()=>$('#cutMe').classList.toggle('alt'),180);
+    if(n===3){next.hidden=false;$('.after',el).hidden=false}};
+}
+function buildKaraoke(sc){
+  const el=add(sc.year+' 伍佰',`
+   ${head(sc.year,sc.eyebrow,sc.title)}
+   <div class="tv"><video id="kv" src="media/karaoke.mp4" poster="img/karaoke-poster.jpg" muted playsinline loop preload="metadata"></video><span class="mute" id="muteTag"><span class="rec"></span>靜音播放中</span></div>
+   ${opts(sc.options)}
+   <div class="after" hidden>
+     ${revealBlock(sc)}
+     <div class="stub"><span>${esc(sc.stub_title)}<small>${esc(sc.stub_sub)}</small></span><span>ADMIT 2</span></div>
+     ${photos(sc.after_photos)}
+     <div class="notes"><span class="memo pk">${esc(sc.after_text)}</span></div>
+   </div>
+   ${nav(sc.btn)}`,()=>$('#kv').play().catch(()=>{}));
+  wireQuiz(el,sc,()=>{const v=$('#kv');v.muted=false;v.loop=false;v.currentTime=0;v.play().catch(()=>{});$('#muteTag').textContent='🔊 有聲音了'});
+}
+
+/* ---------- facebook wall ---------- */
+const POSTS=[
+ {from:'王妙菁',fa:'cao',to:'王沛芯',date:'2010年7月6日',text:'王沛芯不要放暑假就人間蒸發喔\n我想找你吵嘴耶 哈哈哈哈\n本來今天中午要約你吃飯耶\n打去你家\n你弟：他在睡覺',more:1,cm:5,comments:[{n:'王沛芯',a:'xin',t:'你少囉唆 !!!!\n誰叫你挑那種別人都還在睡覺的時候打來....',more:1}]},
+ {from:'王妙菁',fa:'cao',to:'王沛芯',date:'2010年8月24日',text:'我決定我還是要來這裡賀喜王小姐一下\n恭喜你上拉!!!哈哈哈哈\n那當然嘛 看誰幫你化的妝(得意)\n好啦~我知道也是因為魔羯坐.....\n總之一起加油阿~~',more:1,cm:5,comments:[{n:'王沛芯',a:'xin',t:'一整個沒關係好不好 !! (翻\n那時候真的超想要這份工作 ( 遠望',more:1}]},
+ {from:'王妙菁',fa:'cao',to:'王沛芯',date:'2011年5月21日',text:'沛芯 ~~~~~~ (*´∀｀*)',cm:9,comments:[{n:'王沛芯',a:'xin',t:'蠢臉'}]},
+ {from:'王妙菁',fa:'cao',to:'王沛芯',date:'2011年6月8日',text:'雜誌!!!!!!!!!!!!!!!!!!喵喵喵喵 汪汪汪汪!!!!!!!!!!',cm:4,comments:[{n:'張家寧',a:'other',t:'咩咩咩 ~~~~~~~~'}]},
+ {from:'王妙菁',fa:'cao',to:'王沛芯',date:'2011年6月14日',text:'我們以拉不是借一本粉紅色一本綠色,我還了粉紅+CD,我剛剛看顯示"Illustrator素材點子爆米花 c.2" 還沒還 妳知道這是啥米嗎-.-第一次被圖書館搞這麼混亂過= =',cm:16,comments:[{n:'王沛芯',a:'xin',t:'那是CD ! 我昨天沒帶到的CD !我也想問有一本什麼多益得來速有在你那嗎....'}]},
+ {from:'王妙菁',fa:'cao',to:'王沛芯',date:'2011年6月30日',text:'小冬粉快去睡覺 這個時間不適小冬粉該在的地方 !',like:1,cm:11,comments:[{n:'王妙菁',a:'cao',t:'我已經梳洗完畢準備撲床!!!!'}]}];
+const ini=n=>n==='王妙菁'?'草':n==='王沛芯'?'沛':n.slice(-1);
+function postEl(p){const el=document.createElement('article');el.className='fb-post';
+  el.innerHTML=`<div class="fb-top"><span class="av ${p.fa}">${ini(p.from)}</span><div><div class="fb-name">${p.from}<span class="arr"></span>${p.to}</div><div class="fb-meta">${p.date} · 🔒</div></div></div><div class="fb-text">${esc(p.text)}${p.more?' <span class="fb-more">… 查看更多</span>':''}</div><div class="fb-stats"><span class="fb-like">${p.like?'<i>👍</i> '+p.like:''}</span><span>${p.cm} 則留言</span></div><div class="cms"></div>`;return el}
+function cmEl(c){const el=document.createElement('div');el.className='fb-comment';el.innerHTML=`<span class="av sm ${c.a}">${ini(c.n)}</span><div class="fb-bubble"><b>${c.n}</b>${esc(c.t)}${c.more?' <span class="fb-more">…</span>':''}</div>`;return el}
+let fbT=[],fbStarted=false;
+{const el=postEl(POSTS[0]);POSTS[0].comments.forEach(c=>$('.cms',el).appendChild(cmEl(c)));$('#fbWall').appendChild(el)}
+function startFb(){if(fbStarted)return;fbStarted=true;const wall=$('#fbWall');let t=2600;
+  POSTS.slice(1).forEach(p=>{let ty,el;
+    fbT.push(setTimeout(()=>{ty=document.createElement('div');ty.className='fb-typing';ty.innerHTML='<i></i><i></i><i></i>';wall.appendChild(ty);ty.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=900;
+    fbT.push(setTimeout(()=>{ty.remove();el=postEl(p);wall.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=1300;
+    p.comments.forEach(c=>{fbT.push(setTimeout(()=>{const ce=cmEl(c);$('.cms',el).appendChild(ce);ce.scrollIntoView({behavior:'smooth',block:'end'})},t));t+=1100});t+=300});
+  fbT.push(setTimeout(fbDone,t))}
+function fbDone(){$('#fbSkip').hidden=true;$('#fbNext').hidden=false}
+$('#fbSkip').onclick=()=>{fbStarted=true;fbT.forEach(clearTimeout);const wall=$('#fbWall');$$('.fb-post,.fb-typing',wall).forEach(e=>e.remove());POSTS.forEach(p=>{const el=postEl(p);p.comments.forEach(c=>$('.cms',el).appendChild(cmEl(c)));wall.appendChild(el)});fbDone()};
+
+/* ---------- stickers ---------- */
+const scEl=id=>S[2+C.scenes.findIndex(s=>s.id===id)].el;
+const put=(el,html)=>{if(el){if(getComputedStyle(el).position==='static')el.style.position='relative';el.insertAdjacentHTML('beforeend',html)}};
+put($('#fbIntro'),st('shock','right:2%;bottom:-30px;width:58px',8,.4));
+$('.reveal',scEl('game')).style.paddingRight='84px';put($('.reveal',scEl('game')),st('love','right:12px;top:calc(50% - 26px);width:60px',-6,.2));
+put($('.photos',scEl('sand')),st('star1','right:2%;top:-6px;width:50px',10,.3)+st('grass','left:0;bottom:4px;width:62px',-8,0));
+put($('.photos',scEl('yokai')),st('me','left:-10px;bottom:-4px;width:64px',-4,0,-1));
+put($('.flip',scEl('pose')),st('music','left:0;top:-8px;width:56px',-8,0)+st('star1','left:44%;bottom:30%;width:40px',6,.4)+st('star2','right:2%;top:-4px;width:40px',-6,.8));
+/* finale: static confetti background */
+const cbg=document.createElement('div');cbg.className='confetti-bg';cbg.hidden=true;document.body.prepend(cbg);
+(()=>{const c=document.createElement('canvas');c.width=900;c.height=1600;const x=c.getContext('2d');const cols=['#c6f06a','#ff6b2c','#ffd23f','#62d4f2','#ff8fb3','#f4ecda'];
+ const dc=['#d9a948','#f3b8c8'];for(let i=0;i<150;i++){x.beginPath();x.arc(Math.random()*900,Math.random()*1600,4+Math.random()*3,0,6.3);x.fillStyle=dc[i%2];x.globalAlpha=i%2?.75:.95;x.fill()}x.globalAlpha=1;
+ cbg.style.backgroundImage=`url(${c.toDataURL()})`})();
+/* ---------- navigation ---------- */
+let cur=0;const dots=$('#dots');S.forEach(()=>dots.appendChild(document.createElement('i')));
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+'. '+s.name;b.onclick=()=>{go(i);menu.hidden=true};$('#draftList').appendChild(b)});
+if(!/[?&]draft/.test(location.search))$('#draftBtn').hidden=true;
+const menu=$('#draftMenu');$('#draftBtn').onclick=()=>{menu.hidden=!menu.hidden};
+function go(i){S[cur].el.hidden=true;const kv=$('#kv');if(kv)kv.pause();
+  cur=Math.max(0,Math.min(S.length-1,i));S[cur].el.hidden=false;
+  $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===cur));window.scrollTo({top:0,behavior:'instant'});
+  cbg.hidden=cur!==S.length-1;
+  S[cur].onEnter&&S[cur].onEnter()}
+stage.addEventListener('click',e=>{if(e.target.closest('[data-next]'))go(cur+1);if(e.target.closest('.back'))go(cur-1)});
+$('#replay').onclick=()=>go(0);
+
+stage.addEventListener('click',e=>{const s=e.target.closest('.photos.stack');if(s)s.classList.toggle('swap')});
+/* lightbox for journal */
+const lb=$('#lightbox');
+stage.addEventListener('click',e=>{const b=e.target.closest('.jrow');if(!b)return;const sc=C.scenes.find(s=>s.journal);const j=sc.journal[+b.dataset.j];
+  $('img',lb).src='img/'+j.src+'.jpg';$('figcaption',lb).innerHTML=`<span class="when">${esc(j.when)}</span>${txt(j.cap)}`;lb.hidden=false});
+lb.onclick=()=>lb.hidden=true;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+
+
+/* ---------- confetti ---------- */
+const cf=$('#confetti'),cc=cf.getContext('2d');let bits=[],anim=null;const CC=['#c6f06a','#ff6b2c','#ffd23f','#62d4f2','#ff8fb3','#f4ecda'];
+function size(){cf.width=innerWidth;cf.height=innerHeight}size();addEventListener('resize',size);
+const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){if(rm())return;for(let i=0;i<140;i++)bits.push({x:Math.random()*innerWidth,y:-Math.random()*200,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:CC[i%6],s:6+Math.random()*6,l:0});if(!anim)loop()}
+function burst(el){if(rm())return;const r=el.getBoundingClientRect();for(let i=0;i<30;i++)bits.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*8,vy:-Math.random()*7,r:0,vr:.2,c:CC[i%6],s:6,l:0});if(!anim)loop()}
+function loop(){cc.clearRect(0,0,cf.width,cf.height);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.r+=b.vr;b.l++;cc.save();cc.translate(b.x,b.y);cc.rotate(b.r);cc.fillStyle=b.c;cc.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cc.restore()});bits=bits.filter(b=>b.y<cf.height+20&&b.l<400);anim=bits.length?requestAnimationFrame(loop):null;if(!anim)cc.clearRect(0,0,cf.width,cf.height)}
+
+go(0);
+})();
+</script>
